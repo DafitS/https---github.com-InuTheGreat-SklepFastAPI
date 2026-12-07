@@ -10,7 +10,7 @@
 
     <script>
 
-        fetch("http://localhost:8000/products/")
+        fetch("/products/")
             .then(function (odpowiedz) { return odpowiedz.json(); })
             .then(function (produkty) {
             var lista = document.getElementById("lista");
