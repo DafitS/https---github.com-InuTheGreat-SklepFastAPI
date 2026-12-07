@@ -1,4 +1,4 @@
-DOCTYPE html>
+<DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8" />
@@ -9,6 +9,17 @@ DOCTYPE html>
     <ul id="lista"></ul>
 
     <script>
+
+        fetch("http://localhost:8000/products/")
+            .then(function (odpowiedz) { return odpowiedz.json(); })
+            .then(function (produkty) {
+            var lista = document.getElementById("lista");
+            produkty.forEach(function (p) {
+                var li = document.createElement("li");
+                li.textContent = p.name + " – " + p.price + " zł";
+                lista.appendChild(li);
+        });
+    });
     
     </script>
 </body>
