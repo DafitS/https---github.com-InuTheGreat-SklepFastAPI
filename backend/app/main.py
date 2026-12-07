@@ -13,7 +13,8 @@ from app.models.order import Order
 from app.models.order_item import OrderItem
 from app.models.order import Order
 from app.models.order_item import OrderItem
-from fastapi.staticfiles import StaticFiles import os
+from fastapi.staticfiles import StaticFiles 
+import os
 
 app = FastAPI(title="Products API")
 
@@ -21,5 +22,5 @@ Base.metadata.create_all(bind=engine)
 
 app.include_router(api_router)
 
-frontend_dir = os.path.join(os.path.dirname(__file__), "..", "frontend")
+frontend_dir = os.path.join(os.path.dirname(__file__), "..", "..", "frontend")
 app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
